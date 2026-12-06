@@ -1397,6 +1397,7 @@ var KINDY_MENU_DATA = {
         <button class="cat-chip" type="button" data-shift="비번">비번</button>
         <button class="cat-chip" type="button" data-shift="휴무">휴무</button>
         <button class="cat-chip" type="button" data-shift="출동">출동</button>
+        <button class="cat-chip" type="button" data-shift="당직">당직</button>
       </div>
       <input class="memo-input" id="memoText" type="text" maxlength="40" placeholder="예: 제주 여행 출발">
       <p class="form-err" id="memoErr" role="alert"></p>
@@ -1551,9 +1552,9 @@ var MEAL_IMAGES = {
     duty: { icon: "", label: "지석 근무" },
     etc: { icon: "📌", label: "외출·기타" }
   };
-  const DUTY_SHIFTS = ["주간", "야간", "비번", "휴무", "출동"];
-  /* 근무 코드: 클라우드에는 한 글자(주·야·비·휴·출)로 저장하고 화면에서는 두 글자 이름으로 보여 줍니다 */
-  const DUTY_CODES = { "주": "주간", "야": "야간", "비": "비번", "휴": "휴무", "출": "출동" };
+  const DUTY_SHIFTS = ["주간", "야간", "비번", "휴무", "출동", "당직"];
+  /* 근무 코드: 클라우드에는 한 글자(주·야·비·휴·출·당)로 저장하고 화면에서는 두 글자 이름으로 보여 줍니다 */
+  const DUTY_CODES = { "주": "주간", "야": "야간", "비": "비번", "휴": "휴무", "출": "출동", "당": "당직" };
   function dutyCode(v){
     const s = String(v === null || v === undefined ? "" : v).trim();
     if(!s) return "";
@@ -2152,7 +2153,7 @@ var MEAL_IMAGES = {
   })();
 
   /* ── 지석 근무표 (클라우드가 원본) ──────────────────
-     duty[iso] = "주" | "야" | "비" | "휴" | "출"
+     duty[iso] = "주" | "야" | "비" | "휴" | "출" | "당"
      · Firebase의 duty 노드와 실시간으로 맞춰, 앱에서 넣든 CLI(meal-planner/set_duty.py)로 넣든
        새로고침·빌드·배포 없이 모든 기기 달력에 바로 붙습니다.
      · 일정(memos)과 다른 칸에 두어 앱에서 고친 메모·성장표·식단을 건드리지 않습니다.
