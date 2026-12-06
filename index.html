@@ -1752,13 +1752,15 @@ var MEAL_IMAGES = {
 
   /* ── 유치원 챙길 것 ── */
   const KID_KEY = "yuhane-kidnote-v1";
+  /* 2026-12-04 키즈노트 미뉴엣반 공지 — 12월 1주 챙길 것 */
   const KID_SEED = [
-    "영어 플래시카드 6호 집에서 함께 하기",
-    "11월 말 아침방송 대본 연습하기",
-    "등원 시 마스크 챙기기",
-    "한글언어전달 11월 4주 적기 · \"사랑의 마을에 오세요 사랑을 나눠주러 오세요\"",
-    "선택형 심화영어 숙제 마무리 후 화일에 넣어 보내기",
-    "실내화 세탁하기"
+    { id: "k2", text: "등원 시 마스크 챙기기" },
+    { id: "k1", text: "한글언어전달 12월 1주 적기 · \"바나나우유 통을 보내주세요\"" },
+    { id: "k0", text: "바나나우유 통 보내기 (12/9 수요일까지 · 항아리 만들기)" },
+    { id: "k3", text: "보조가방 대여도서 읽고 화요일(12/8)까지 보내기" },
+    { id: "k4", text: "선택형 심화영어 숙제 마무리 후 화일에 넣어 보내기" },
+    { id: "k5", text: "실내화 세탁하기" },
+    { id: "k6", text: "주말 영어 플래시카드 미션 함께 하기" }
   ];
   /* 예전 기본 목록에 있던 두 항목은 어느 기기에서도 안 보이게 지운다 */
   const KID_DROP = [
@@ -1768,7 +1770,7 @@ var MEAL_IMAGES = {
   let kidItems = store.get(KID_KEY, null);
   kidItems = Array.isArray(kidItems)
     ? cleanKids(kidItems)
-    : KID_SEED.map((t, i) => ({ id: "k" + i, text: t, done: false }));
+    : KID_SEED.map(k => ({ id: k.id, text: k.text, done: false }));
   const saveKids = () => store.set(KID_KEY, kidItems);
 
   /* ── 실속 장보기: 한 주 5끼를 '재료를 나눠 쓰는' 조합으로 ──────────
@@ -2087,9 +2089,12 @@ var MEAL_IMAGES = {
     /* 2026-11-27 키즈노트 미뉴엣반 공지 */
     { id: "d-fam-1130", date: "2026-11-30", cat: "family", icon: "🏫", text: "유치원 인성조회 [사랑] · 지각·결석 없이", short: "인성조회" },
     { id: "d-fam-1201", date: "2026-12-01", cat: "family", icon: "📚", text: "보조가방 속 대여도서 원으로 보내기 (화요일까지)", short: "대여도서" },
+    /* 2026-12-04 키즈노트 미뉴엣반 공지 */
+    { id: "d-fam-1208", date: "2026-12-08", cat: "kindy", icon: "📚", text: "보조가방 속 대여도서 원으로 보내기 (화요일까지)", short: "대여도서" },
     /* 2026-12-02 가정통신문 (미뉴엣반 해당 일정) */
-    { id: "d-kindy-1209-traffic", date: "2026-12-09", cat: "kindy", icon: "🚌", text: "어린이 교통랜드 견학 (도보원아 9:30까지 등원)", short: "교통랜드", time: "9:30 등원", place: "어린이 교통랜드" },
-    { id: "d-kindy-1211-puppet", date: "2026-12-11", cat: "kindy", icon: "🎭", text: "AI 인형극 관람 〈누리와 생각탐험대〉", short: "AI 인형극", place: "스트림도미넌트홀 (원내)" },
+    { id: "d-kindy-1209-traffic", date: "2026-12-09", cat: "kindy", icon: "🚌", text: "어린이 교통랜드 견학 (도보원아 9:20까지 등원)", short: "교통랜드", time: "9:20 등원", place: "어린이 교통랜드" },
+    { id: "d-kindy-1209-milk", date: "2026-12-09", cat: "kindy", icon: "🍌", text: "숨쉬는 항아리 만들기 · 바나나우유통 보내기 마감", short: "바나나우유통" },
+    { id: "d-kindy-1211-puppet", date: "2026-12-11", cat: "kindy", icon: "🎭", text: "AI 인형극 관람 〈누리와 생각탐험대〉 (도보원아 9:20 등원)", short: "AI 인형극", time: "9:20 등원", place: "스트림도미넌트홀 (원내)" },
     { id: "d-kindy-1221-bday", date: "2026-12-21", cat: "kindy", icon: "🎂", text: "12월 생일파티 (드레스·턱시도, 갈아입을 옷)", short: "생일파티", time: "오전 10:20~11:20", place: "강당" },
     { id: "d-kindy-1222-engvillage", date: "2026-12-22", cat: "kindy", icon: "🎄", text: "영어마을에서 함께 하는 신나는 크리스마스", short: "영어마을", time: "도보원아 11:00 등원", place: "영어마을" },
     { id: "d-fam-1224", date: "2026-12-24", cat: "family", icon: "❄️", text: "유치원 겨울방학식 (정상수업)", short: "방학식" },
